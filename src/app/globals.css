@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --page: light-dark(#f4f6f8, #12161c);
+  --card: light-dark(#ffffff, #1b212a);
+  --line: light-dark(#d9dfe6, #323b47);
+  --ink: light-dark(#1b2430, #e6eaf0);
+  --muted: light-dark(#5a6675, #9ba8b8);
+  --accent: #2563c9;
+  --accent-text: light-dark(#2563c9, #82b1ff);
+  --good: light-dark(#18794e, #5fd39a);
+  --good-soft: light-dark(#e3f5ea, #17372a);
+  --bad: light-dark(#c02b37, #ff8f96);
+  --bad-soft: light-dark(#fde9ea, #422227);
+  --flag: light-dark(#8f5600, #f3b95f);
+  --flag-soft: light-dark(#fff1d6, #3d2f17);
 }
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-flag: var(--flag);
+  --color-flag-soft: var(--flag-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    @apply rounded-lg border border-line bg-card px-5 py-2.5 font-medium hover:border-accent;
+  }
+
+  .btn-glowny {
+    @apply border-accent bg-accent text-white hover:opacity-90;
+  }
+
+  .wybor {
+    @apply rounded-full border border-line px-3 py-1.5 hover:border-accent;
+  }
+
+  .wybor[aria-pressed="true"] {
+    @apply border-accent bg-accent text-white;
+  }
+
+  /* HTML z pola trescHtml */
+  .tresc-html {
+    overflow-x: auto;
+  }
+
+  .tresc-html pre {
+    @apply my-3 overflow-x-auto rounded-lg border border-line bg-page p-4 font-mono text-sm;
+  }
+
+  .tresc-html table {
+    @apply my-3 text-base;
+  }
+
+  .tresc-html :is(td, th) {
+    @apply border border-line px-3 py-1.5 text-left;
+  }
 }
