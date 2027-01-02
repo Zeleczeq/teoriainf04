@@ -1,8 +1,11 @@
-import { connection } from "next/server";
+import Logowanie from "@/components/Logowanie";
 import Quiz from "@/components/Quiz";
-import { wczytajPostep } from "@/lib/plik";
+import { wczytajPostep } from "@/lib/baza";
+import { ktoZalogowany } from "@/lib/sesja";
 
 export default async function Home() {
-  await connection(); 
-  return <Quiz poczatkowyPostep={wczytajPostep()} />;
+  const osoba = await ktoZalogowany();
+  if (!osoba) return <Logowanie />;
+
+  return <Quiz key={osoba} poczatkowyPostep={await wczytajPostep(osoba)} />;
 }

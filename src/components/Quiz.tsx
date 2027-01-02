@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { zacznijOdNowa, zapiszPozycje, zapiszPytanie } from "@/app/actions";
+import { wyloguj, zacznijOdNowa, zapiszPozycje, zapiszPytanie } from "@/app/actions";
 import { THEORY_QUESTIONS, type TheoryQuestion } from "@/data/theory";
 import {
   stanPytania,
@@ -73,11 +73,14 @@ export default function Quiz({ poczatkowyPostep }: { poczatkowyPostep: Postep })
             {z.label}
           </button>
         ))}
+        <form action={wyloguj} className="ml-auto">
+          <button className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-line">Wyloguj</button>
+        </form>
       </nav>
 
       {bladZapisu && (
         <p role="alert" className="mb-4 rounded-lg bg-bad-soft px-4 py-3 text-sm text-bad">
-          Nie udało się zapisać ostatniej zmiany. Sprawdź, czy serwer działa.
+          Nie udało się zapisać ostatniej zmiany. Sprawdź internet i odśwież stronę.
         </p>
       )}
 
